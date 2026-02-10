@@ -38,7 +38,7 @@
 
 <td align="center" width="100">
   <a href="https://lmstudio.ai">
-    <img src="https://cdn.simpleicons.org/lmstudio/6366F1" width="48" height="48" alt="LM Studio" />
+    <img src="https://github.com/lmstudio-ai.png?size=200" width="48" height="48" alt="LM Studio" />
   </a><br/>
   <sub>
     <a href="https://lmstudio.ai"><b>LM Studio</b></a>
@@ -47,7 +47,7 @@
 
 <td align="center" width="100">
   <a href="https://cherry-ai.com">
-    <img src="https://cdn.simpleicons.org/cherryai/FF6384" width="48" height="48" alt="Cherry Studio" />
+    <img src="https://github.com/CherryHQ.png?size=200" width="48" height="48" alt="Cherry Studio" />
   </a><br/>
   <sub>
     <a href="https://cherry-ai.com"><b>Cherry Studio</b></a>
@@ -74,7 +74,7 @@
 
 <br/>
 
-[🇨🇳 中文](./README.zh-CN.md) •
+[🇨🇳 中文](./docs/i18n/README.zh-CN.md) •
 [🇯🇵 日本語](./docs/i18n/README.ja.md) •
 [🇰🇷 한국어](./docs/i18n/README.ko.md) •
 [🇪🇸 Español](./docs/i18n/README.es.md) •
@@ -118,7 +118,7 @@
 
 ## 🔥 News
 
-- **[02/08/2026]** **Cross-Session Memory Extension Released!** 🧠 New `cross/` package enables persistent memory across conversations. Agents can now recall context, decisions, and observations from previous sessions. [View Cross-Session Documentation →](cross/README.md)
+- **[02/09/2026]** 🚀 **Cross-Session Memory is Here — Outperforming Claude-Mem by 64%!** SimpleMem now supports **persistent memory across conversations**. On the LoCoMo benchmark, SimpleMem achieves a **64% performance boost** over Claude-Mem. Your agents can now recall context, decisions, and learnings from previous sessions automatically. [View Cross-Session Documentation →](cross/README.md)
 - **[01/20/2026]** **SimpleMem is now available on PyPI!** 📦 Install directly via `pip install simplemem`. [View Package Usage Guide →](docs/PACKAGE_USAGE.md)
 - **[01/19/2026]** **Added Local Memory Storage for SimpleMem Skill!** 💾 SimpleMem Skill now supports local memory storage within Claude Skills.
 - **[01/18/2026]** **SimpleMem now supports Claude Skills!** 🚀 Use SimpleMem in claude.ai for long-term memory across conversations. Register at [mcp.simplemem.cloud](https://mcp.simplemem.cloud), configure your token, and import the skill!
@@ -299,6 +299,16 @@ The system then executes **parallel multi-view retrieval** across semantic, lexi
 ## 🚀 Performance Highlights
 
 ### 📊 Benchmark Results (LoCoMo)
+
+<details open>
+<summary><b>🏆 Cross-Session Memory Comparison</b></summary>
+
+| System | LoCoMo Score | vs SimpleMem |
+|:-------|:------------:|:------------:|
+| **SimpleMem** | **48** | — |
+| Claude-Mem | 29.3 | **+64%** |
+
+</details>
 
 <details>
 <summary><b>🔬 High-Capability Models (GPT-4.1-mini)</b></summary>

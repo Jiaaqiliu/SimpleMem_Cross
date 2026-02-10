@@ -38,7 +38,7 @@
 
 <td align="center" width="100">
   <a href="https://lmstudio.ai">
-    <img src="https://cdn.simpleicons.org/lmstudio/6366F1" width="48" height="48" alt="LM Studio" />
+    <img src="https://github.com/lmstudio-ai.png?size=200" width="48" height="48" alt="LM Studio" />
   </a><br/>
   <sub>
     <a href="https://lmstudio.ai"><b>LM Studio</b></a>
@@ -47,7 +47,7 @@
 
 <td align="center" width="100">
   <a href="https://cherry-ai.com">
-    <img src="https://cdn.simpleicons.org/cherryai/FF6384" width="48" height="48" alt="Cherry Studio" />
+    <img src="https://github.com/CherryHQ.png?size=200" width="48" height="48" alt="Cherry Studio" />
   </a><br/>
   <sub>
     <a href="https://cherry-ai.com"><b>Cherry Studio</b></a>
@@ -75,17 +75,17 @@
 <br/>
 
 [🇨🇳 **中文**](./README.zh-CN.md) •
-[🇯🇵 日本語](./docs/i18n/README.ja.md) •
-[🇰🇷 한국어](./docs/i18n/README.ko.md) •
-[🇪🇸 Español](./docs/i18n/README.es.md) •
-[🇫🇷 Français](./docs/i18n/README.fr.md) •
-[🇩🇪 Deutsch](./docs/i18n/README.de.md) •
-[🇧🇷 Português](./docs/i18n/README.pt-br.md)<br/>
-[🇷🇺 Русский](./docs/i18n/README.ru.md) •
-[🇸🇦 العربية](./docs/i18n/README.ar.md) •
-[🇮🇹 Italiano](./docs/i18n/README.it.md) •
-[🇻🇳 Tiếng Việt](./docs/i18n/README.vi.md) •
-[🇹🇷 Türkçe](./docs/i18n/README.tr.md)
+[🇯🇵 日本語](./README.ja.md) •
+[🇰🇷 한국어](./README.ko.md) •
+[🇪🇸 Español](./README.es.md) •
+[🇫🇷 Français](./README.fr.md) •
+[🇩🇪 Deutsch](./README.de.md) •
+[🇧🇷 Português](./README.pt-br.md)<br/>
+[🇷🇺 Русский](./README.ru.md) •
+[🇸🇦 العربية](./README.ar.md) •
+[🇮🇹 Italiano](./README.it.md) •
+[🇻🇳 Tiếng Việt](./README.vi.md) •
+[🇹🇷 Türkçe](./README.tr.md)
 
 <br/>
 
@@ -103,7 +103,7 @@
   <a href="https://github.com/aiming-lab/SimpleMem"><img src="https://img.shields.io/badge/Claude_Skills-supported-FFB000?style=flat&labelColor=555" alt="Claude Skills"></a>
   <br/>
   <a href="https://discord.gg/KA2zC32M"><img src="https://img.shields.io/badge/Discord-加入聊天-5865F2?style=flat&labelColor=555&logo=discord&logoColor=white" alt="Discord"></a>
-  <a href="fig/wechat_logo3.JPG"><img src="https://img.shields.io/badge/微信-交流群-07C160?style=flat&labelColor=555&logo=wechat&logoColor=white" alt="WeChat"></a>
+  <a href="../../fig/wechat_logo3.JPG"><img src="https://img.shields.io/badge/微信-交流群-07C160?style=flat&labelColor=555&logo=wechat&logoColor=white" alt="WeChat"></a>
 </p>
 
 <br/>
@@ -118,11 +118,12 @@
 
 ## 🔥 最新动态
 
-- **[01/20/2026]** **SimpleMem 已上线 PyPI！** 📦 可直接通过 `pip install simplemem` 安装。[查看包使用指南 →](docs/PACKAGE_USAGE.md)
+- **[02/09/2026]** 🚀 **跨对话记忆功能上线 - 性能超越 Claude-Mem 64%！** SimpleMem 现已支持**跨对话的持久化记忆**。在 LoCoMo 基准测试中，SimpleMem 相比 Claude-Mem 实现了 **64% 的性能提升**。您的 Agent 现在可以自动回忆之前对话中的上下文、决策和学习成果。[查看跨对话记忆文档 →](../../cross/README.md)
+- **[01/20/2026]** **SimpleMem 已上线 PyPI！** 📦 可直接通过 `pip install simplemem` 安装。[查看包使用指南 →](../PACKAGE_USAGE.md)
 - **[01/19/2026]** **SimpleMem Skill 新增本地记忆存储功能！** 💾 现已支持在 Claude Skills 中进行本地记忆存储与管理。
 - **[01/18/2026]** **SimpleMem 现已支持 Claude Skills！** 🚀 在 claude.ai 中使用 SimpleMem 实现跨会话长期记忆。前往 [mcp.simplemem.cloud](https://mcp.simplemem.cloud) 注册，配置令牌后导入技能即可使用！
-- **[01/14/2026]** **SimpleMem MCP 服务器正式上线并开源！** 🎉 云端记忆服务已部署至 [mcp.simplemem.cloud](https://mcp.simplemem.cloud)。支持 LM Studio、Cherry Studio、Cursor、Claude Desktop，通过 **Streamable HTTP** MCP 协议集成。[查看 MCP 文档 →](MCP/README.md)
-- **[01/08/2026]** 🔥 欢迎加入我们的 [Discord](https://discord.gg/KA2zC32M) 和[微信交流群](fig/wechat_logo3.JPG)，一起协作交流！
+- **[01/14/2026]** **SimpleMem MCP 服务器正式上线并开源！** 🎉 云端记忆服务已部署至 [mcp.simplemem.cloud](https://mcp.simplemem.cloud)。支持 LM Studio、Cherry Studio、Cursor、Claude Desktop，通过 **Streamable HTTP** MCP 协议集成。[查看 MCP 文档 →](../../MCP/README.md)
+- **[01/08/2026]** 🔥 欢迎加入我们的 [Discord](https://discord.gg/KA2zC32M) 和[微信交流群](../../fig/wechat_logo3.JPG)，一起协作交流！
 - **[01/05/2026]** SimpleMem 论文已在 [arXiv](https://arxiv.org/abs/2601.02553) 发布！
 
 ---
@@ -145,7 +146,7 @@
 ## 🌟 概述
 
 <div align="center">
-<img src="fig/Fig_tradeoff.png" alt="性能与效率权衡" width="900"/>
+<img src="../../fig/Fig_tradeoff.png" alt="性能与效率权衡" width="900"/>
 
 *SimpleMem 以最少的 token 开销（约 550）实现了最优的 F1 分数（43.24%），占据理想的左上方位置。*
 </div>
@@ -182,7 +183,7 @@
 </table>
 
 <div align="center">
-<img src="fig/Fig_framework.png" alt="SimpleMem 框架" width="900"/>
+<img src="../../fig/Fig_framework.png" alt="SimpleMem 框架" width="900"/>
 
 *SimpleMem 架构：(1) 语义结构化压缩过滤低效对话，将信息窗口转换为紧凑、上下文无关的记忆单元。(2) 在线语义合成在写入阶段整合相关片段，维护紧凑连贯的记忆拓扑。(3) 意图感知检索规划推断搜索意图以调整检索范围和查询形式，实现并行多视角检索和高效 token 上下文构建。*
 </div>
@@ -463,7 +464,7 @@ SimpleMem 作为**云端记忆服务**，通过模型上下文协议（MCP）提
 }
 ```
 
-> 📖 详细的安装说明和自部署指南，请参阅 [MCP 文档](MCP/README.md)
+> 📖 详细的安装说明和自部署指南，请参阅 [MCP 文档](../../MCP/README.md)
 
 ---
 
@@ -511,7 +512,7 @@ python test_locomo10.py --result-file my_results.json
 
 ## 📄 许可证
 
-本项目采用 **MIT 许可证** - 详见 [LICENSE](LICENSE) 文件。
+本项目采用 **MIT 许可证** - 详见 [LICENSE](../../LICENSE) 文件。
 
 ---
 

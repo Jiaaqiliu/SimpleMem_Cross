@@ -38,7 +38,7 @@
 
 <td align="center" width="100">
   <a href="https://lmstudio.ai">
-    <img src="https://cdn.simpleicons.org/lmstudio/6366F1" width="48" height="48" alt="LM Studio" />
+    <img src="https://github.com/lmstudio-ai.png?size=200" width="48" height="48" alt="LM Studio" />
   </a><br/>
   <sub>
     <a href="https://lmstudio.ai"><b>LM Studio</b></a>
@@ -47,7 +47,7 @@
 
 <td align="center" width="100">
   <a href="https://cherry-ai.com">
-    <img src="https://cdn.simpleicons.org/cherryai/FF6384" width="48" height="48" alt="Cherry Studio" />
+    <img src="https://github.com/CherryHQ.png?size=200" width="48" height="48" alt="Cherry Studio" />
   </a><br/>
   <sub>
     <a href="https://cherry-ai.com"><b>Cherry Studio</b></a>
@@ -74,7 +74,7 @@
 
 <br/>
 
-[🇨🇳 中文](../../README.zh-CN.md) •
+[🇨🇳 中文](./README.zh-CN.md) •
 [🇯🇵 **日本語**](./README.ja.md) •
 [🇰🇷 한국어](./README.ko.md) •
 [🇪🇸 Español](./README.es.md) •
@@ -118,6 +118,7 @@
 
 ## 🔥 最新情報
 
+- **[02/09/2026]** 🚀 **クロスセッションメモリ機能リリース - Claude-Memを64%上回る性能！** SimpleMem は**会話をまたいだ永続メモリ**をサポートしました。LoCoMo ベンチマークで、Claude-Mem に対して **64% の性能向上**を達成。エージェントは過去のセッションからコンテキスト、決定、学習内容を自動的に呼び出せます。[クロスセッションメモリのドキュメントを見る →](../../cross/README.md)
 - **[01/20/2026]** **SimpleMem が PyPI に公開されました！** 📦 `pip install simplemem` で直接インストールできます。[パッケージ使用ガイドを見る →](../PACKAGE_USAGE.md)
 - **[01/19/2026]** **SimpleMem Skill にローカルメモリストレージを追加！** 💾 Claude Skills 内でのローカルメモリ保存・管理に対応しました。
 - **[01/18/2026]** **SimpleMem が Claude Skills に対応！** 🚀 claude.ai で会話間の長期記憶を実現。[mcp.simplemem.cloud](https://mcp.simplemem.cloud) で登録し、トークンを設定してスキルをインポートしてください！

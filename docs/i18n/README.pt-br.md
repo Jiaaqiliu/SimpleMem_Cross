@@ -31,13 +31,13 @@
 </td>
 <td align="center" width="100">
   <a href="https://lmstudio.ai">
-    <img src="https://cdn.simpleicons.org/lmstudio/6366F1" width="48" height="48" alt="LM Studio" />
+    <img src="https://github.com/lmstudio-ai.png?size=200" width="48" height="48" alt="LM Studio" />
   </a><br/>
   <sub><a href="https://lmstudio.ai"><b>LM Studio</b></a></sub>
 </td>
 <td align="center" width="100">
   <a href="https://cherry-ai.com">
-    <img src="https://cdn.simpleicons.org/cherryai/FF6384" width="48" height="48" alt="Cherry Studio" />
+    <img src="https://github.com/CherryHQ.png?size=200" width="48" height="48" alt="Cherry Studio" />
   </a><br/>
   <sub><a href="https://cherry-ai.com"><b>Cherry Studio</b></a></sub>
 </td>
@@ -57,7 +57,7 @@
 
 <br/>
 
-[🇨🇳 中文](../../README.zh-CN.md) •
+[🇨🇳 中文](./README.zh-CN.md) •
 [🇯🇵 日本語](./README.ja.md) •
 [🇰🇷 한국어](./README.ko.md) •
 [🇪🇸 Español](./README.es.md) •
@@ -100,6 +100,7 @@
 
 ## 🔥 Novidades
 
+- **[02/09/2026]** 🚀 **Memória Cross-Session disponível - Superando Claude-Mem em 64%!** SimpleMem agora suporta **memória persistente entre conversas**. No benchmark LoCoMo, SimpleMem alcança uma **melhoria de 64%** sobre Claude-Mem. Seus agentes agora podem lembrar automaticamente o contexto, decisões e aprendizados de sessões anteriores. [Ver Documentação Cross-Session →](../../cross/README.md)
 - **[01/20/2026]** **SimpleMem agora está disponível no PyPI!** 📦 Instale diretamente com `pip install simplemem`. [Ver Guia de Uso →](../PACKAGE_USAGE.md)
 - **[01/18/2026]** **SimpleMem agora suporta Claude Skills!** 🚀
 - **[01/14/2026]** **Servidor MCP do SimpleMem está NO AR e Open Source!** 🎉 Serviço de memória na nuvem em [mcp.simplemem.cloud](https://mcp.simplemem.cloud). [Documentação MCP →](../../MCP/README.md)
