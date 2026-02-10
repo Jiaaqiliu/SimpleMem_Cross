@@ -294,6 +294,10 @@ class CrossSessionVectorStore:
                 return None
         return None
 
+    def _escape_sql_string(self, value: str) -> str:
+        escaped = value.replace("'", "''")
+        return escaped
+
     def _build_where_clause(
         self,
         tenant_id: Optional[str] = None,
@@ -303,15 +307,15 @@ class CrossSessionVectorStore:
         conditions = []
 
         if tenant_id:
-            safe_tenant = tenant_id.replace("'", "''")
+            safe_tenant = self._escape_sql_string(tenant_id)
             conditions.append(f"tenant_id = '{safe_tenant}'")
 
         if memory_session_id:
-            safe_session = memory_session_id.replace("'", "''")
+            safe_session = self._escape_sql_string(memory_session_id)
             conditions.append(f"memory_session_id = '{safe_session}'")
 
         if project and "project" in self._schema_fields:
-            safe_project = project.replace("'", "''")
+            safe_project = self._escape_sql_string(project)
             conditions.append(f"project = '{safe_project}'")
 
         if not conditions:
@@ -483,25 +487,32 @@ class CrossSessionVectorStore:
                 conditions = []
 
                 if persons:
-                    values = ", ".join([f"'{p}'" for p in persons])
+                    escaped_persons = [self._escape_sql_string(p) for p in persons]
+                    values = ", ".join([f"'{p}'" for p in escaped_persons])
                     conditions.append(f"array_has_any(persons, make_array({values}))")
 
                 if location:
-                    safe_location = location.replace("'", "''")
+                    safe_location = self._escape_sql_string(location)
+                    safe_location = safe_location.replace("%", "\\%").replace(
+                        "_", "\\_"
+                    )
                     conditions.append(f"location LIKE '%{safe_location}%'")
 
                 if entities:
-                    values = ", ".join([f"'{e}'" for e in entities])
+                    escaped_entities = [self._escape_sql_string(e) for e in entities]
+                    values = ", ".join([f"'{e}'" for e in escaped_entities])
                     conditions.append(f"array_has_any(entities, make_array({values}))")
 
                 if timestamp_range:
                     start_time, end_time = timestamp_range
+                    safe_start = self._escape_sql_string(str(start_time))
+                    safe_end = self._escape_sql_string(str(end_time))
                     conditions.append(
-                        f"timestamp >= '{start_time}' AND timestamp <= '{end_time}'"
+                        f"timestamp >= '{safe_start}' AND timestamp <= '{safe_end}'"
                     )
 
                 if tenant_id:
-                    safe_tenant = tenant_id.replace("'", "''")
+                    safe_tenant = self._escape_sql_string(tenant_id)
                     conditions.append(f"tenant_id = '{safe_tenant}'")
 
                 where_clause = " AND ".join(conditions)
@@ -557,7 +568,7 @@ class CrossSessionVectorStore:
         """Mark an entry as superseded by another entry."""
         with self._lock:
             try:
-                safe_old = old_entry_id.replace("'", "''")
+                safe_old = self._escape_sql_string(old_entry_id)
                 now = datetime.utcnow().isoformat()
                 self.table.update(
                     where=f"entry_id = '{safe_old}'",
@@ -571,7 +582,7 @@ class CrossSessionVectorStore:
         """Update importance score for an entry."""
         with self._lock:
             try:
-                safe_entry = entry_id.replace("'", "''")
+                safe_entry = self._escape_sql_string(entry_id)
                 self.table.update(
                     where=f"entry_id = '{safe_entry}'",
                     values={"importance": float(new_importance)},
@@ -623,3 +634,7 @@ class CrossSessionVectorStore:
             except Exception as e:
                 print(f"Error counting entries: {e}")
                 return 0
+
+    def close(self) -> None:
+        """Close the vector store and release resources."""
+        pass

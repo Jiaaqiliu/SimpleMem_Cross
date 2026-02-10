@@ -22,6 +22,7 @@ Typical usage::
         await orch.end_session(mid)
 """
 
+import asyncio
 import logging
 from typing import Any, Dict, List, Optional
 
@@ -158,8 +159,8 @@ class CrossMemOrchestrator:
             (may be ``None`` if context building failed).
         """
         try:
-            # Create session record via session manager
-            session_record = self.session_manager.start_session(
+            session_record = await asyncio.to_thread(
+                self.session_manager.start_session,
                 tenant_id=self.tenant_id,
                 content_session_id=content_session_id,
                 project=self.project,
@@ -167,8 +168,9 @@ class CrossMemOrchestrator:
             )
             memory_session_id = session_record.memory_session_id
 
-            # Build context bundle with relevant cross-session memories
-            context_bundle = self._build_context_safe(user_prompt)
+            context_bundle = await asyncio.to_thread(
+                self._build_context_safe, user_prompt
+            )
             rendered_context = self._render_context_safe(context_bundle)
 
             logger.info(
@@ -209,7 +211,8 @@ class CrossMemOrchestrator:
             Speaker role (``"user"``, ``"assistant"``, ``"system"``).
         """
         try:
-            self.session_manager.record_message(
+            await asyncio.to_thread(
+                self.session_manager.record_message,
                 memory_session_id=memory_session_id,
                 content=content,
                 role=role,
@@ -225,6 +228,7 @@ class CrossMemOrchestrator:
                 "Failed to record message for session %s",
                 memory_session_id,
             )
+            raise
 
     async def record_tool_use(
         self,
@@ -247,7 +251,8 @@ class CrossMemOrchestrator:
             Serialised output returned by the tool.
         """
         try:
-            self.session_manager.record_tool_use(
+            await asyncio.to_thread(
+                self.session_manager.record_tool_use,
                 memory_session_id=memory_session_id,
                 tool_name=tool_name,
                 tool_input=tool_input,
@@ -264,6 +269,7 @@ class CrossMemOrchestrator:
                 tool_name,
                 memory_session_id,
             )
+            raise
 
     async def stop_session(
         self,
@@ -287,7 +293,8 @@ class CrossMemOrchestrator:
             entries stored, whether a summary was generated, etc.).
         """
         try:
-            report = self.session_manager.finalize_session(
+            report = await asyncio.to_thread(
+                self.session_manager.finalize_session,
                 memory_session_id=memory_session_id,
             )
             logger.info(
@@ -324,7 +331,8 @@ class CrossMemOrchestrator:
             Internal session identifier.
         """
         try:
-            self.session_manager.end_session(
+            await asyncio.to_thread(
+                self.session_manager.end_session,
                 memory_session_id=memory_session_id,
             )
             logger.info("Ended session %s", memory_session_id)
@@ -430,15 +438,20 @@ class CrossMemOrchestrator:
     # ------------------------------------------------------------------
 
     def close(self) -> None:
-        """Close the SQLite connection and release resources.
+        """Close storage connections and release resources.
 
         Safe to call multiple times.
         """
         try:
             self.sqlite_storage.close()
-            logger.debug("CrossMemOrchestrator closed")
         except Exception:
-            logger.exception("Error closing orchestrator resources")
+            logger.exception("Error closing SQLite storage")
+        try:
+            if hasattr(self.vector_store, "close"):
+                self.vector_store.close()  # type: ignore[attr-defined]
+        except Exception:
+            logger.exception("Error closing vector store")
+        logger.debug("CrossMemOrchestrator closed")
 
     async def __aenter__(self) -> CrossMemOrchestrator:
         """Enter the async context manager."""

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import logging
+import threading
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
@@ -201,6 +202,7 @@ class SessionManager:
         self._vector_store = vector_store
         self._simplemem = simplemem
         self._collectors: Dict[str, EventCollector] = {}
+        self._collectors_lock = threading.RLock()
         self._observation_extractor: ObservationExtractor = ObservationExtractor()
 
     # ------------------------------------------------------------------
@@ -239,7 +241,8 @@ class SessionManager:
             user_prompt=user_prompt,
         )
         memory_session_id = session.memory_session_id
-        self._collectors[memory_session_id] = EventCollector(memory_session_id)
+        with self._collectors_lock:
+            self._collectors[memory_session_id] = EventCollector(memory_session_id)
         logger.info(
             "Started session %s (content_id=%s, project=%s)",
             memory_session_id,
@@ -394,7 +397,8 @@ class SessionManager:
         # -- Step 1: Flush EventCollector buffer --------------------------
         flushed_events: List[Any] = []
         try:
-            collector = self._collectors.get(memory_session_id)
+            with self._collectors_lock:
+                collector = self._collectors.get(memory_session_id)
             if collector is not None:
                 flushed_events = collector.flush()
                 logger.info(
@@ -516,7 +520,8 @@ class SessionManager:
             )
 
         # -- Clean up collector -------------------------------------------
-        self._collectors.pop(memory_session_id, None)
+        with self._collectors_lock:
+            self._collectors.pop(memory_session_id, None)
 
         report = FinalizationReport(
             memory_session_id=memory_session_id,
@@ -557,7 +562,8 @@ class SessionManager:
             status=status,
         )
         # Clean up any lingering collector
-        self._collectors.pop(memory_session_id, None)
+        with self._collectors_lock:
+            self._collectors.pop(memory_session_id, None)
         logger.info("Ended session %s with status=%s", memory_session_id, status.value)
 
     # ------------------------------------------------------------------
@@ -582,14 +588,15 @@ class SessionManager:
 
     def _get_collector(self, memory_session_id: str) -> EventCollector:
         """Return the EventCollector for the session, creating one on demand."""
-        collector = self._collectors.get(memory_session_id)
-        if collector is None:
-            collector = EventCollector(memory_session_id)
-            self._collectors[memory_session_id] = collector
-            logger.debug(
-                "Created on-demand EventCollector for session %s",
-                memory_session_id,
-            )
+        with self._collectors_lock:
+            collector = self._collectors.get(memory_session_id)
+            if collector is None:
+                collector = EventCollector(memory_session_id)
+                self._collectors[memory_session_id] = collector
+                logger.debug(
+                    "Created on-demand EventCollector for session %s",
+                    memory_session_id,
+                )
         return collector
 
     def _run_simplemem_pipeline(

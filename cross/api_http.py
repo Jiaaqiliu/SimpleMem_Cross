@@ -42,12 +42,14 @@ class StartSessionRequest(BaseModel):
     """Request body for starting a new memory session."""
 
     tenant_id: str = Field(
-        ..., description="Tenant identifier for multi-tenant isolation"
+        ..., min_length=1, description="Tenant identifier for multi-tenant isolation"
     )
     content_session_id: str = Field(
-        ..., description="External (host-side) session identifier"
+        ..., min_length=1, description="External (host-side) session identifier"
     )
-    project: str = Field(..., description="Project name this session belongs to")
+    project: str = Field(
+        ..., min_length=1, description="Project name this session belongs to"
+    )
     user_prompt: Optional[str] = Field(
         None, description="Optional initial user prompt that started the session"
     )
@@ -68,18 +70,24 @@ class StartSessionResponse(BaseModel):
 class RecordMessageRequest(BaseModel):
     """Request body for recording a chat message event."""
 
-    memory_session_id: str = Field(..., description="Target memory session id")
-    content: str = Field(..., description="Message body")
+    memory_session_id: str = Field(
+        ..., min_length=1, description="Target memory session id"
+    )
+    content: str = Field(..., min_length=1, description="Message body")
     role: Optional[str] = Field(
-        "user", description='Speaker role: "user", "assistant", or "system"'
+        "user",
+        pattern="^(user|assistant|system)$",
+        description='Speaker role: "user", "assistant", or "system"',
     )
 
 
 class RecordToolUseRequest(BaseModel):
     """Request body for recording a tool invocation event."""
 
-    memory_session_id: str = Field(..., description="Target memory session id")
-    tool_name: str = Field(..., description="Name of the invoked tool")
+    memory_session_id: str = Field(
+        ..., min_length=1, description="Target memory session id"
+    )
+    tool_name: str = Field(..., min_length=1, description="Name of the invoked tool")
     tool_input: str = Field(..., description="Serialised input passed to the tool")
     tool_output: str = Field(..., description="Serialised output returned by the tool")
 
@@ -98,10 +106,10 @@ class StopSessionResponse(BaseModel):
 class SearchRequest(BaseModel):
     """Request body for semantic search across stored memory."""
 
-    query: str = Field(..., description="Natural-language search query")
+    query: str = Field(..., min_length=1, description="Natural-language search query")
     top_k: Optional[int] = Field(10, ge=1, le=100, description="Max results to return")
     tenant_id: Optional[str] = Field(
-        None, description="Restrict search to a specific tenant"
+        None, min_length=1, description="Restrict search to a specific tenant"
     )
 
 
@@ -503,14 +511,16 @@ def create_app(
         **kwargs,
     )
 
-    # -- CORS middleware -----------------------------------------------------
     allowed_origins = cors_origins if cors_origins is not None else ["*"]
+    allow_credentials_only_with_explicit_origins = (
+        cors_origins is not None and "*" not in cors_origins
+    )
     app.add_middleware(
         CORSMiddleware,
         allow_origins=allowed_origins,
-        allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
+        allow_credentials=allow_credentials_only_with_explicit_origins,
+        allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+        allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
     )
 
     # -- Build default orchestrator if needed --------------------------------
